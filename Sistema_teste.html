@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Autoavaliação LinkedIn</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f8f8f8; }
+    .question { margin-bottom: 30px; }
+    .question h3 { margin-bottom: 10px; }
+    .options label { display: block; margin-bottom: 5px; }
+    .submit-btn { margin-top: 20px; padding: 10px 20px; font-size: 16px; }
+    #resultado { margin-top: 30px; background: #e6ffe6; padding: 20px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Autoavaliação de Posicionamento no LinkedIn</h1>
+
+  <form id="avaliacaoForm">
+    <!-- As perguntas serão geradas aqui -->
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    const perguntas = [
+      {
+        etapa: "Perfil Profissional",
+        pergunta: "Seu perfil tem uma foto profissional, capa personalizada e uma headline que comunica claramente seu posicionamento?",
+        opcoes: ["Sim, completamente", "Mais ou menos", "Não"],
+        peso: [3, 2, 1]
+      },
+      {
+        etapa: "Perfil Profissional",
+        pergunta: "Seu resumo está estruturado com storytelling, apresenta sua proposta de valor e diferenciais?",
+        opcoes: ["Sim, totalmente", "Parcialmente", "Não tenho resumo"],
+        peso: [3, 2, 1]
+      },
+      {
+        etapa: "Autoridade e Conteúdo",
+        pergunta: "Você publica com frequência (pelo menos 1x por semana) conteúdos que geram valor para seu público?",
+        opcoes: ["Sim, com estratégia", "Publico, mas sem constância", "Não publico"],
+        peso: [3, 2, 1]
+      },
+      {
+        etapa: "Autoridade e Conteúdo",
+        pergunta: "Seus posts possuem identidade visual, copy estruturada e chamada para ação?",
+        opcoes: ["Sim, sempre", "Alguns sim", "Não me preocupo com isso"],
+        peso: [3, 2, 1]
+      },
+      {
+        etapa: "Networking e Engajamento",
+        pergunta: "Você comenta, interage e se conecta com perfis estratégicos da sua área?",
+        opcoes: ["Sim, com consistência", "Faço isso esporadicamente", "Não interajo muito"],
+        peso: [3, 2, 1]
+      },
+      {
+        etapa: "Networking e Engajamento",
+        pergunta: "Você participa de grupos, eventos ou comunidades no LinkedIn?",
+        opcoes: ["Sim, com frequência", "De vez em quando", "Não participo"],
+        peso: [3, 2, 1]
+      },
+      {
+        etapa: "CTA e Conversão",
+        pergunta: "Seu perfil tem links ou orientações claras de como entrar em contato com você ou acessar seus serviços?",
+        opcoes: ["Sim, está bem estruturado", "Apenas no resumo ou experiência", "Não tenho isso"],
+        peso: [3, 2, 1]
+      },
+      {
+        etapa: "CTA e Conversão",
+        pergunta: "Você tem uma estratégia para transformar visualizações em contatos e oportunidades?",
+        opcoes: ["Sim, com funil bem definido", "Tenho algo intuitivo", "Não tenho estratégia definida"],
+        peso: [3, 2, 1]
+      }
+    ];
+
+    const form = document.getElementById("avaliacaoForm");
+
+    perguntas.forEach((q, index) => {
+      const container = document.createElement("div");
+      container.classList.add("question");
+      container.innerHTML = `<h3>${q.pergunta}</h3>`;
+
+      q.opcoes.forEach((opcao, i) => {
+        const id = `q${index}_${i}`;
+        container.innerHTML += `
+          <div class="options">
+            <label>
+              <input type="radio" name="q${index}" value="${q.peso[i]}" required>
+              ${opcao}
+            </label>
+          </div>`;
+      });
+
+      form.appendChild(container);
+    });
+
+    const botao = document.createElement("button");
+    botao.textContent = "Ver meu resultado";
+    botao.classList.add("submit-btn");
+    botao.type = "submit";
+    form.appendChild(botao);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      let score = 0;
+
+      perguntas.forEach((_, i) => {
+        score += parseInt(formData.get(`q${i}`), 10);
+      });
+
+      const resultadoDiv = document.getElementById("resultado");
+
+      let nivel, mensagem;
+      if (score >= 22) {
+        nivel = "Avançado";
+        mensagem = "Parabéns! Seu posicionamento no LinkedIn é estratégico e eficaz. Continue refinando e automatizando suas abordagens para escalar resultados.";
+      } else if (score >= 16) {
+        nivel = "Intermediário";
+        mensagem = "Você tem uma boa base, mas precisa estruturar melhor sua estratégia de conteúdo e conversão. Recomendamos o Treinamento LinkedIn com IA (21/08 - 13h).";
+      } else {
+        nivel = "Inicial";
+        mensagem = "Seu perfil está subutilizado. Você está perdendo oportunidades valiosas. Comece posicionando seu perfil e definindo uma rotina estratégica.";
+      }
+
+      resultadoDiv.innerHTML = `<h2>Nível: ${nivel}</h2><p>${mensagem}</p>`;
+    });
+  </script>
+
+</body>
+</html>
